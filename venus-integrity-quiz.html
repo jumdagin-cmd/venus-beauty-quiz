@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Beauty of Zohra Do You Treasure Most?</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const Sparkles = () => (
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/>
+            </svg>
+        );
+
+        const Star = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+        );
+
+        const Heart = () => (
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+        );
+
+        const VenusIntegrityQuiz = () => {
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [answers, setAnswers] = useState([]);
+            const [showResults, setShowResults] = useState(false);
+
+            const questions = [
+                {
+                    q: "What makes you feel most barakaat and full of noor in your daily life?",
+                    options: [
+                        { text: "Standing with izzat in my beliefs and letting my asli nature shine with Allah's fazal ✨", type: 'integrity' },
+                        { text: "Looking jameel and receiving tarif from family and friends", type: 'dignity' },
+                        { text: "Having a good day where everything feels theek-thaak", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "Your biggest khoobi when it comes to friendships is:",
+                    options: [
+                        { text: "Being the friend who always keeps sachi baat and celebrates everyone's kamyabi", type: 'integrity' },
+                        { text: "Planning the best mehfils and making everyone khush", type: 'dignity' },
+                        { text: "Always being there with hamdardi when someone needs to share", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "When Allah gives you tawfeeq to accomplish something wonderful, you celebrate by:",
+                    options: [
+                        { text: "Sharing my journey to inspire others while staying humble with shukr", type: 'integrity' },
+                        { text: "Treating myself to something khaas and sharing with close ones", type: 'dignity' },
+                        { text: "Quietly enjoying the moment with my khaandaan", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "Your vibe when you walk into a majlis is best described as:",
+                    options: [
+                        { text: "Full of yaqeen, genuine, and beautifully myself—with Allah's noor 💫", type: 'integrity' },
+                        { text: "Friendly and ready to match the mizaaj around me", type: 'dignity' },
+                        { text: "Calm and watching first before I decide how to be", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "What's your raaz to feeling full of raunak from inside out?",
+                    options: [
+                        { text: "Living by my aqeedah and knowing I'm in alignment with my highest nafs", type: 'integrity' },
+                        { text: "Taking care of my health with halaal khaana and proper aaraam", type: 'dignity' },
+                        { text: "Getting enough rest and keeping proper khyaal of myself", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "When someone gives you tarif, your inner spirit responds with:",
+                    options: [
+                        { text: "True shukr because I already know my qadr—but I love the mohabbat! 👑", type: 'integrity' },
+                        { text: "A big smile and giving tarif right back", type: 'dignity' },
+                        { text: "Feeling thoda shy but saying meherbaani", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "Your approach to setting haddh and maintaining your izzat is like:",
+                    options: [
+                        { text: "A graceful woman protecting her sukoon—firm, loving, and with pakkah iraadah", type: 'integrity' },
+                        { text: "Pretty clear most of the time, with room for khaas situations", type: 'dignity' },
+                        { text: "Going with the flow and dealing with things as they come", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "What makes your dil khush most when you look in the mirror?",
+                    options: [
+                        { text: "Seeing a woman of imaan and izzat who's proud of how she lives with sharafat ✨", type: 'integrity' },
+                        { text: "Noticing how my mehnat and khyaal are showing results", type: 'dignity' },
+                        { text: "Having a moment where I feel jameel and put-together", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "Your energy when supporting your behno is:",
+                    options: [
+                        { text: "Championing them with sachi mohabbat, lifting them up, and celebrating their barakat! 🌟", type: 'integrity' },
+                        { text: "Being supportive when they share their khushiyaan with me", type: 'dignity' },
+                        { text: "Giving duaas and sending positive energy", type: 'honour' }
+                    ]
+                },
+                {
+                    q: "The way you honor yourself with sabse zyaada izzat is by:",
+                    options: [
+                        { text: "Living by my usool every day and never dimming my raunak for anyone 💖", type: 'integrity' },
+                        { text: "Making waqt for things that bring me khushi and aaraam", type: 'dignity' },
+                        { text: "Treating myself kabhi-kabhi and practicing khyaal of myself", type: 'honour' }
+                    ]
+                }
+            ];
+
+            const handleAnswer = (type) => {
+                const newAnswers = [...answers, type];
+                setAnswers(newAnswers);
+
+                if (currentQuestion < questions.length - 1) {
+                    setCurrentQuestion(currentQuestion + 1);
+                } else {
+                    setShowResults(true);
+                }
+            };
+
+            const calculateResults = () => {
+                const counts = {
+                    integrity: 0,
+                    dignity: 0,
+                    honour: 0
+                };
+                
+                answers.forEach(answer => {
+                    counts[answer]++;
+                });
+                
+                const maxType = Object.keys(counts).reduce((a, b) => 
+                    counts[a] > counts[b] ? a : b
+                );
+                
+                const results = {
+                    integrity: {
+                        title: "Self-Integrity & Righteousness",
+                        subtitle: "The Radiant Truth-Bearer",
+                        description: "Mashallah! The cosmic results are here and they're shining with noor! ✨ You embody the essence of <span class='font-semibold text-amber-200'>raasti aur iman</span> (truthfulness and faith). Like Zohra herself—the brightest sitaara in our sky—you shine with <span class='font-semibold text-amber-200'>asli nature</span> and unwavering principles that guide your every step. Your <span class='font-semibold text-amber-200'>aqeedah</span> (beliefs) are your compass, and you walk through life with a heart full of <span class='font-semibold text-amber-200'>yaqeen</span> (certainty).",
+                        quality: "Your mizaaj? Behtareen. Your commitment to <span class='font-semibold text-amber-200'>haq</span> (truth)? Unshakeable. You're the kind of woman who knows that staying true to herself and her <span class='font-semibold text-amber-200'>usool</span> (principles) isn't negotiable. You've got that rare combination of staying <span class='font-semibold text-amber-200'>sachi</span> (truthful) to yourself while lifting all your behno around you with genuine <span class='font-semibold text-amber-200'>mohabbat</span>. The whole kayenaat is taking notes! 📝✨",
+                        essence: "You walk through life with <span class='font-semibold text-amber-200'>naazooki</span> (delicacy) and <span class='font-semibold text-amber-200'>raasti</span> (honesty) that would make ancient malaika jealous. Setting your boundaries with <span class='font-semibold text-amber-200'>hikmat</span> (wisdom)? You do it beautifully. Staying authentic? That's just your <span class='font-semibold text-amber-200'>fitrat</span> (nature). Celebrating your wins while giving duaas for others? Absolute behtareen akhlaaq. 👸💕",
+                        message: "You're not just a woman with integrity—you're the complete package of noor, righteousness, and barakaat. Your <span class='font-semibold text-amber-200'>self-integrity</span> is your crown, and Zohra herself is taking inspiration from your unwavering <span class='font-semibold text-amber-200'>istiqamat</span> (steadfastness)! 🌟💖"
+                    },
+                    dignity: {
+                        title: "Self-Dignity & Grace",
+                        subtitle: "The Elegant Soul",
+                        description: "Mashallah! The cosmic results are here and they're shining with noor! ✨ You embody the essence of <span class='font-semibold text-amber-200'>khud-izzat aur adab</span> (self-respect and grace). Like Zohra herself—the brightest sitaara in our sky—you carry yourself with a <span class='font-semibold text-amber-200'>jamaal</span> (beauty) that comes from deep within. Your sense of <span class='font-semibold text-amber-200'>sharafat</span> (dignity) radiates in how you treat yourself and move through the world with <span class='font-semibold text-amber-200'>naazooki</span>.",
+                        quality: "Your mizaaj? Behtareen. Your <span class='font-semibold text-amber-200'>khud-izzat</span>? Sky-high. You're the kind of woman who knows her <span class='font-semibold text-amber-200'>qadr</span> (worth) isn't up for debate, and honestly? That's your most beautiful khoobi. You've got that rare combination of treating yourself with <span class='font-semibold text-amber-200'>ehteraam</span> (respect) while extending the same grace to all your behno around you. The whole kayenaat is taking notes! 📝✨",
+                        essence: "You walk through life with <span class='font-semibold text-amber-200'>waqaar</span> (dignity) and <span class='font-semibold text-amber-200'>adab</span> that would make ancient malaika jealous. Honoring yourself? You do it beautifully. Maintaining your <span class='font-semibold text-amber-200'>sharafat</span>? That's just your fitrat. Celebrating your wins while sharing <span class='font-semibold text-amber-200'>khushi</span> with others? Absolute behtareen akhlaaq. 👸💕",
+                        message: "You're not just a woman with dignity—you're the complete package of grace, self-respect, and barakaat. Your <span class='font-semibold text-amber-200'>self-dignity</span> is your crown, and Zohra herself is taking inspiration from your elegant <span class='font-semibold text-amber-200'>raunak</span>! 🌟💖"
+                    },
+                    honour: {
+                        title: "Self-Honour & Reverence",
+                        subtitle: "The Cherished Spirit",
+                        description: "Mashallah! The cosmic results are here and they're shining with noor! ✨ You embody the essence of <span class='font-semibold text-amber-200'>khud-tazeem aur sukoon</span> (self-reverence and peace). Like Zohra herself—the brightest sitaara in our sky—you honor yourself with a quiet strength and <span class='font-semibold text-amber-200'>itminaan</span> (tranquility) that speaks volumes. Your sense of <span class='font-semibold text-amber-200'>khyaal</span> (care) for yourself creates a sanctuary of peace wherever you go.",
+                        quality: "Your mizaaj? Behtareen. Your <span class='font-semibold text-amber-200'>apni tazeem</span> (self-honor)? Deeply rooted. You're the kind of woman who knows that honoring yourself through gentle <span class='font-semibold text-amber-200'>khyaal</span> and <span class='font-semibold text-amber-200'>aaraam</span> (rest) is sacred. You've got that rare combination of treating yourself with tender <span class='font-semibold text-amber-200'>meherbaani</span> while extending the same warmth to all your behno around you. The whole kayenaat is taking notes! 📝✨",
+                        essence: "You walk through life with <span class='font-semibold text-amber-200'>sukoon</span> (peace) and <span class='font-semibold text-amber-200'>hamdardi</span> (compassion) that would make ancient malaika jealous. Honoring your needs? You do it beautifully. Maintaining your inner <span class='font-semibold text-amber-200'>sakoon</span>? That's just your fitrat. Celebrating your moments while sending <span class='font-semibold text-amber-200'>duaas</span> for others? Absolute behtareen akhlaaq. 👸💕",
+                        message: "You're not just a woman with honour—you're the complete package of reverence, self-care, and barakaat. Your <span class='font-semibold text-amber-200'>self-honour</span> is your crown, and Zohra herself is taking inspiration from your gentle <span class='font-semibold text-amber-200'>raunak</span>! 🌟💖"
+                    }
+                };
+                
+                return results[maxType];
+            };
+
+            const resetQuiz = () => {
+                setCurrentQuestion(0);
+                setAnswers([]);
+                setShowResults(false);
+            };
+
+            if (showResults) {
+                const result = calculateResults();
+                
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-slate-800 via-amber-900 to-orange-900 p-8 flex items-center justify-center relative overflow-hidden">
+                        <div className="absolute inset-0 opacity-20">
+                            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 blur-3xl"></div>
+                            <div className="absolute top-20 left-20 w-2 h-2 bg-yellow-200 rounded-full animate-pulse"></div>
+                            <div className="absolute top-40 right-32 w-1 h-1 bg-slate-200 rounded-full animate-pulse"></div>
+                            <div className="absolute bottom-32 left-40 w-1.5 h-1.5 bg-amber-200 rounded-full animate-pulse"></div>
+                            <div className="absolute top-1/3 right-1/4 w-1 h-1 bg-yellow-300 rounded-full animate-pulse"></div>
+                            <div className="absolute bottom-1/4 right-1/3 w-2 h-2 bg-slate-300 rounded-full animate-pulse"></div>
+                            <div className="absolute top-3/4 left-1/4 w-1 h-1 bg-amber-300 rounded-full animate-pulse"></div>
+                        </div>
+
+                        <div className="max-w-3xl w-full bg-slate-900 bg-opacity-70 backdrop-blur-lg rounded-3xl p-10 shadow-2xl border border-amber-400 border-opacity-30 relative z-10">
+                            <div className="text-center mb-8">
+                                <div className="w-16 h-16 mx-auto mb-4 text-amber-300 animate-pulse flex items-center justify-center">
+                                    <Heart />
+                                </div>
+                                <h2 className="text-4xl font-bold text-amber-100 mb-2">✨ Your Zohra Beauty Revealed ✨</h2>
+                                <p className="text-amber-200 text-lg">Your Cosmic Assessment of Izzat & Sharafat</p>
+                            </div>
+
+                            <div className="bg-slate-800 bg-opacity-50 rounded-2xl p-8 mb-6 border border-amber-500 border-opacity-20">
+                                <div className="text-center mb-6">
+                                    <div className="text-3xl font-bold text-amber-200 mb-3">
+                                        {result.title}
+                                    </div>
+                                    <div className="text-xl text-slate-300 italic mb-6">
+                                        {result.subtitle}
+                                    </div>
+                                </div>
+
+                                <div className="space-y-5 text-slate-100">
+                                    <p className="leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: result.description }}></p>
+                                    <p className="leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: result.quality }}></p>
+                                    <p className="leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: result.essence }}></p>
+
+                                    <div className="mt-6 p-5 bg-amber-900 bg-opacity-30 rounded-xl border border-amber-400 border-opacity-30">
+                                        <p className="text-center text-amber-100 italic text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: result.message }}></p>
+                                    </div>
+
+                                    <p className="text-center text-amber-300 font-semibold mt-6 text-lg">
+                                        Keep shining with Allah's fazal! The duniya needs your asli, dignified energy! ✨👑💫
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button
+                                onClick={resetQuiz}
+                                className="w-full bg-gradient-to-r from-amber-600 to-orange-600 text-white py-4 rounded-xl font-semibold hover:from-amber-700 hover:to-orange-700 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg"
+                            >
+                                <Star />
+                                Discover Your Beauty Again ✨
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-800 via-amber-900 to-orange-900 p-8 flex items-center justify-center relative overflow-hidden">
+                    <div className="absolute inset-0 opacity-15">
+                        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 blur-3xl"></div>
+                        <div className="absolute top-20 left-20 w-2 h-2 bg-yellow-200 rounded-full animate-pulse"></div>
+                        <div className="absolute top-40 right-32 w-1 h-1 bg-slate-200 rounded-full animate-pulse"></div>
+                        <div className="absolute bottom-32 left-40 w-1.5 h-1.5 bg-amber-200 rounded-full animate-pulse"></div>
+                        <div className="absolute top-1/3 right-1/4 w-1 h-1 bg-yellow-300 rounded-full animate-pulse"></div>
+                        <div className="absolute bottom-1/4 right-1/3 w-2 h-2 bg-slate-300 rounded-full animate-pulse"></div>
+                        <div className="absolute top-3/4 left-1/4 w-1 h-1 bg-amber-300 rounded-full animate-pulse"></div>
+                        <div className="absolute top-1/2 right-20 w-1 h-1 bg-yellow-100 rounded-full animate-pulse"></div>
+                        <div className="absolute bottom-40 left-1/3 w-1.5 h-1.5 bg-slate-200 rounded-full animate-pulse"></div>
+                    </div>
+
+                    <div className="max-w-2xl w-full bg-slate-900 bg-opacity-70 backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-amber-400 border-opacity-30 relative z-10">
+                        <div className="text-center mb-8">
+                            <div className="w-12 h-12 mx-auto mb-4 text-amber-300 animate-pulse flex items-center justify-center">
+                                <Sparkles />
+                            </div>
+                            <h1 className="text-4xl font-bold text-amber-100 mb-2">✨ Which Beauty of Zohra ✨</h1>
+                            <h2 className="text-2xl font-semibold text-amber-200 mb-3">Do You Treasure Most?</h2>
+                            <p className="text-slate-300">Discover Your Cosmic Izzat & Raunak!</p>
+                        </div>
+
+                        <div className="mb-6">
+                            <div className="flex justify-between text-sm text-amber-200 mb-2">
+                                <span>Savaal {currentQuestion + 1} of {questions.length}</span>
+                                <span>{Math.round(((currentQuestion) / questions.length) * 100)}% Mukammal 💫</span>
+                            </div>
+                            <div className="w-full bg-slate-700 bg-opacity-50 rounded-full h-2">
+                                <div 
+                                    className="bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 h-2 rounded-full transition-all duration-300"
+                                    style={{ width: `${((currentQuestion) / questions.length) * 100}%` }}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="bg-slate-800 bg-opacity-50 rounded-2xl p-6 mb-6 min-h-64 border border-amber-500 border-opacity-20">
+                            <h2 className="text-xl font-semibold text-amber-100 mb-6">
+                                {questions[currentQuestion].q}
+                            </h2>
+
+                            <div className="space-y-3">
+                                {questions[currentQuestion].options.map((option, idx) => (
+                                    <button
+                                        key={idx}
+                                        onClick={() => handleAnswer(option.type)}
+                                        className="w-full text-left p-4 bg-amber-900 bg-opacity-30 hover:bg-opacity-50 text-slate-100 rounded-xl transition-all duration-300 border border-amber-600 border-opacity-30 hover:border-opacity-50 hover:scale-105 hover:shadow-lg"
+                                    >
+                                        {option.text}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="flex gap-2 justify-center">
+                            {questions.map((_, idx) => (
+                                <div
+                                    key={idx}
+                                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                                        idx < currentQuestion ? 'bg-amber-500' : 
+                                        idx === currentQuestion ? 'bg-orange-400 scale-125' : 
+                                        'bg-slate-600 bg-opacity-50'
+                                    }`}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<VenusIntegrityQuiz />, document.getElementById('root'));
+    </script>
+</body>
+</html>
